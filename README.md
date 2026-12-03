@@ -20,3 +20,26 @@ Former Architect turned **DevOps & Cloud Engineer**, bringing structural precisi
 - **Automated Delivery:** Keyless IAM-authenticated CI/CD pipelines building hardened containers, enforcing Trivy security gates, and syncing to AWS EKS via ArgoCD.
 - **Reliability & Self-Healing:** Custom PromQL alerting (`CPU > 80%`), OPA security/cost admission policies, and automated MTTR post-mortem remediation.
 [🔗 Connect with me on LinkedIn](https://www.linkedin.com/in/eerenkocak/)
+
+flowchart LR
+    subgraph IaC ["1. Cloud & IaC (Terraform)"]
+        VPC["Multi-AZ AWS VPC"] --> EKS["AWS EKS Cluster (IRSA/OIDC)"]
+    end
+
+    subgraph CICD ["2. CI/CD & DevSecOps"]
+        Code["Git Push"] --> Jenkins["Jenkins Pipeline"]
+        Jenkins --> Trivy{"Trivy CVE Gate"}
+        Trivy -- Pass --> ECR["AWS ECR"]
+    end
+
+    subgraph GitOps ["3. GitOps Delivery"]
+        ECR --> Argo["ArgoCD Sync"]
+        Argo --> EKS
+        OPA["OPA Rego Policies"] -.-> EKS
+    end
+
+    subgraph SRE ["4. SRE & Self-Healing"]
+        EKS --> Prom["Prometheus & Alertmanager"]
+        Prom -- "CPU > 80%" --> Heal["Auto-Remediation & Post-Mortem"]
+        Heal -.-> EKS
+    end
