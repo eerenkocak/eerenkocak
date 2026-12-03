@@ -21,6 +21,7 @@ Former Architect turned **DevOps & Cloud Engineer**, bringing structural precisi
 - **Reliability & Self-Healing:** Custom PromQL alerting (`CPU > 80%`), OPA security/cost admission policies, and automated MTTR post-mortem remediation.
 [🔗 Connect with me on LinkedIn](https://www.linkedin.com/in/eerenkocak/)
 
+```mermaid
 flowchart LR
     subgraph IaC ["1. Cloud & IaC (Terraform)"]
         VPC["Multi-AZ AWS VPC"] --> EKS["AWS EKS Cluster (IRSA/OIDC)"]
@@ -43,3 +44,5 @@ flowchart LR
         Prom -- "CPU > 80%" --> Heal["Auto-Remediation & Post-Mortem"]
         Heal -.-> EKS
     end
+```
+
