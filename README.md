@@ -44,6 +44,10 @@ flowchart TD
         Prom -->|High CPU Alert| Heal[Auto-Remediation & Post-Mortem]
         Heal -.-> EKS
     end
+
+    IaC ~~~ CICD
+    CICD ~~~ GitOps
+    GitOps ~~~ SRE
 ```
 
 
